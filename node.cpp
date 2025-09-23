@@ -9,25 +9,25 @@ struct BinaryNode{
     BinaryNode(std::string value): data(value), left(nullptr), right(nullptr) {};
 
     int postorder() {
-        if (left != nullptr){left->postorder();}
-        if (right != nullptr){right->postorder();}
-        
-        
-        if (this->data != "+" && this->data != "-" && this->data != "*" && this->data != "/"){
-            return std::stoi(this->data);
+        int l, r;
+        if (left != nullptr){
+            l = left->postorder();
+        }
+        if (right != nullptr){
+            r = right->postorder();
         }
 
         if (this->data == "+"){
-            this->data = std::to_string(std::stoi(this->right->data) + std::stoi(this->left->data));
+            return this->right->postorder() + this->left->postorder();
         }
         else if (this->data == "-"){
-            this->data = std::to_string(std::stoi(this->right->data) - std::stoi(this->left->data));
+            return this->right->postorder() - this->left->postorder();
         }
         else if (this->data == "*"){
-            this->data = std::to_string(std::stoi(this->right->data) * std::stoi(this->left->data));
+            return this->right->postorder() * this->left->postorder();
         }
         else if (this->data == "/"){
-            this->data = std::to_string(std::stoi(this->right->data) / std::stoi(this->left->data));
+            return this->right->postorder() / this->left->postorder();
         }
 
         return std::stoi(this->data);

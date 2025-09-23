@@ -25,9 +25,8 @@ int main(int argc, char* argv[]){
             nodes.push(nd);
         }
     }
-
-    nodes.top()->postorder();
-    std::cout << "Resultado: " << nodes.top()->data << std::endl;
+    
+    std::cout << "Resultado: " << nodes.top()->postorder() << std::endl;
 
     return 0;
 }
